@@ -19,7 +19,10 @@ Source: E:\Alem\Program\Yazýlým\ReSharper\MemberOrderInspection\Atesh.MemberOrde
 
 3. "Pack" this project by right clicking on the project in Visual Studio.
 
-3.a. If the package version isn't increased manually, Resharper won't recognize the package as updateable so the plugin needs to be uninstalled and re-installed.
+3.a. If the package version isn't increased manually, Resharper won't recognize the package as updateable so, these steps must be followed:
+  * Uninstalled,
+  * Delete MemberOrderInspection package and related folder (if exists) in %LocalAppData%\JetBrains\plugins
+  * re-installed.
 
 Extra info: 
 
