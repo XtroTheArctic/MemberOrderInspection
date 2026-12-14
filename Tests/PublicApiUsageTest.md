@@ -6,7 +6,7 @@ The proof of concept uses ReSharper's `IUsageInspectionsSuppressor`, the same SD
 
 It does not change the existing member-order inspection, inspection severities, source attributes, or project dependencies.
 
-Unity projects are conservatively excluded by Unity compilation symbols or known Unity assembly references. An explicit per-project setting is not implemented in this proof of concept.
+All managed library projects are treated alike, including Unity-generated library projects. An explicit per-project setting is not implemented in this proof of concept.
 
 ## Manual verification
 
@@ -14,7 +14,7 @@ Unity projects are conservatively excluded by Unity compilation symbols or known
 2. Create a separate C# class library targeting .NET 8 or newer (so C# 11 file-local types are available). Copy the following code to a single file. Do not add JetBrains.Annotations or suppressions. Keep another source file in the project.
 3. With the plugin disabled, enable solution-wide analysis and set the non-private usage inspections and Type can be made file-local to Warning. Record the highlights. Enable the plugin, restart ReSharper if necessary, and repeat the analysis. Also repeat with solution-wide analysis disabled and simplified global usage checking enabled.
 4. Check that warnings about publicly exposed types and members disappear while applicable warnings on internal, protected and private declarations remain. Check that unrelated inspections and the member-order inspection continue to work. A public member of an internal type is not an external API.
-5. Repeat in an executable project (add an entry point) and a Unity-generated project: the new suppressor should not alter their inspections. A library with UNITY_EDITOR in its compilation constants can also be used to exercise the Unity exclusion.
+5. Repeat in an executable project (add an entry point): the new suppressor should not alter its inspections. Unity-generated projects with library output should behave like other library projects.
 
 ```csharp
 namespace PublicApiTest
