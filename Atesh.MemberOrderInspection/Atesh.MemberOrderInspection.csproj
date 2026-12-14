@@ -33,6 +33,8 @@
 
   <ItemGroup>
     <Compile Remove="bin\**" />
+    <Compile Remove="PublicApiUsageSuppressor.cs" />
+    <Compile Remove="PublicApiFileStructureExplorer.cs" />
     <EmbeddedResource Remove="bin\**" />
     <None Remove="bin\**" />
   </ItemGroup>

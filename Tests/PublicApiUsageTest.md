@@ -2,20 +2,18 @@
 
 ## Scope
 
-The proof of concept uses ReSharper's `IUsageInspectionsSuppressor`, the same SDK extension point used by the Unity support plugin in its 253 branch. It returns the default implicit-use kind flags for each externally accessible public declaration in a managed library project. This is intended to reproduce the usage-inspection effect of `PublicAPI` without adding an attribute or propagating implicit usage to non-public members.
+The active implementation uses ReSharper's `ICustomCodeAnnotationProvider` to supply synthetic `JetBrains.Annotations.PublicAPIAttribute` instances for externally accessible public declarations in managed library projects. The attribute is resolved through ReSharper's external annotations PSI module, so the analyzed project does not need to reference JetBrains.Annotations.
 
-It does not change the existing member-order inspection, inspection severities, source attributes, or project dependencies.
+The previous implicit-use suppressor and file structure explorer remain in the repository but are excluded from compilation. No inspection-specific suppression, source edits, inspection severity changes, or Unity-specific exclusions are active.
 
-`MemberCanBeInternal` is additionally suppressed via a file structure explorer for the exact lower-access highlighting range of each qualifying declaration. It uses the same eligibility check as the implicit-use suppressor.
-
-All managed library projects are treated alike, including Unity-generated library projects. An explicit per-project setting is not implemented in this proof of concept.
+The standard PublicAPI attribute uses MeansImplicitUse(WithMembers). Test its native behavior on non-public members as well as public members rather than assuming it is identical to the previous implementation.
 
 ## Manual verification
 
-1. Build and pack the existing plugin using the instructions in ReadMe.txt, then install it in ReSharper 2025.3.1. If the package is already installed, uninstall the old package first or increase its package version locally.
+1. Build and pack the existing plugin using the instructions in ReadMe.txt, then install it in ReSharper 2025.3.1. If the package is already installed, increase its package version manually or uninstall it and clear its cached package under `%LOCALAPPDATA%\\JetBrains\\plugins` before reinstalling. Verify the installed DLL timestamp.
 2. Create a separate C# class library targeting .NET 8 or newer (so C# 11 file-local types are available). Copy the following code to a single file. Do not add JetBrains.Annotations or suppressions. Keep another source file in the project.
 3. With the plugin disabled, enable solution-wide analysis and set the non-private usage inspections and Type can be made file-local to Warning. Record the highlights. Enable the plugin, restart ReSharper if necessary, and repeat the analysis. Also repeat with solution-wide analysis disabled and simplified global usage checking enabled.
-4. Check that warnings about publicly exposed types and members disappear while applicable warnings on internal, protected and private declarations remain. Check that unrelated inspections and the member-order inspection continue to work. A public member of an internal type is not an external API.
+4. Check that warnings about publicly exposed types and members disappear. Also check whether native PublicAPI semantics affect internal, protected or private members of a public type. Check that unrelated inspections and the member-order inspection continue to work. A public member of an internal type is not an external API.
 5. Repeat in an executable project (add an entry point): the new suppressor should not alter its inspections. Unity-generated projects with library output should behave like other library projects.
 
 ```csharp
@@ -81,4 +79,4 @@ Enable `MemberCanBeInternal` explicitly. In a library, use a public class and a 
 
 Compare the complete set of enabled non-private Warning inspections before and after installing the plugin, including unused types and members, unused parameters/return values, unassigned or non-accessed fields, events never subscribed to, reduced accessibility, static/virtual/sealed suggestions, and Type can be made file-local (`MemberCanBeFileLocal`). Some inspections may require additional examples or actual in-solution usages to trigger.
 
-If an inspection still reports a public declaration, record its inspection ID and compare the behavior with a real `[PublicAPI]` annotation in a temporary copy of the test project. The implicit-use extension point may not be consulted by every inspection. The proof of concept is not considered verified until tested in ReSharper.
+If an inspection still reports a public declaration, record its inspection ID and compare the behavior with a real `[PublicAPI]` annotation in a temporary copy of the test project. The test determines whether each inspection consults synthetic code annotations in the same way as source annotations. The proof of concept is not considered verified until tested in ReSharper.
