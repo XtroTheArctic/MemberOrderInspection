@@ -35,7 +35,6 @@
     <Compile Remove="bin\**" />
     <Compile Remove="PublicApiUsageSuppressor.cs" />
     <Compile Remove="PublicApiFileStructureExplorer.cs" />
-    <Compile Remove="PublicApiAnnotationProvider.cs" />
     <EmbeddedResource Remove="bin\**" />
     <None Remove="bin\**" />
   </ItemGroup>
