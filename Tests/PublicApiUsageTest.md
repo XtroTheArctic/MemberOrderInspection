@@ -8,6 +8,10 @@ The previous implicit-use suppressor and file structure explorer remain in the r
 
 The synthetic annotation must not suppress warnings for private, internal or protected members merely because they belong to an annotated public type. Existing explicit annotations remain unaffected.
 
+## Settings toggle
+
+The option is under ReSharper > Options > Code Inspection > Atesh. It is enabled by default and uses the standard layered settings store. Disable it, save the settings, and check that the original unused-code warnings return. Re-enable it and check that public-library warnings disappear again while private warnings and Member Order Inspection remain unchanged. Reopen the solution if cached annotation results do not immediately refresh. Verify both editor and solution-wide analysis with the option on and off.
+
 ## Manual verification
 
 1. Build and pack the existing plugin using the instructions in ReadMe.txt, then install it in ReSharper 2026.3. If the package is already installed, increase its package version manually or uninstall it and clear its cached package under `%LOCALAPPDATA%\\JetBrains\\plugins` before reinstalling. Verify the installed DLL timestamp.
