@@ -2,6 +2,9 @@ using System;
 using System.Collections.Generic;
 using JetBrains.Annotations;
 using JetBrains.Application.BuildScript.Application.Zones;
+using JetBrains.Application.Parts;
+using JetBrains.Metadata.Reader.API;
+using JetBrains.Metadata.Reader.Impl;
 using JetBrains.ProjectModel;
 using JetBrains.ProjectModel.Properties;
 using JetBrains.ProjectModel.Properties.Managed;
@@ -17,7 +20,7 @@ using JetBrains.Util.Dotnet.TargetFrameworkIds;
 namespace Atesh.MemberOrderInspection
 {
     [ZoneMarker(typeof(DaemonZone))]
-    [SolutionComponent]
+    [SolutionComponent(Instantiation.DemandAnyThreadSafe)]
     public class PublicApiAnnotationProvider : ICustomCodeAnnotationProvider
     {
         static readonly IClrTypeName PublicApiAttributeName = new ClrTypeName(typeof(PublicAPIAttribute).FullName);
