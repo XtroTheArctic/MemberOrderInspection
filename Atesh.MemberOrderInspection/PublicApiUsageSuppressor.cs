@@ -18,20 +18,21 @@ namespace Atesh.MemberOrderInspection
     [ShellComponent(Instantiation.DemandAnyThreadSafe)]
     public class PublicApiUsageSuppressor : IUsageInspectionsSuppressor
     {
-        public ImplicitUseFlags SuppressUsageInspectionsOnElement(IDeclaredElement Element)
+        public ImplicitUseFlags SuppressUsageInspectionsOnElement(IDeclaredElement Element) => IsPublicLibraryDeclaration(Element) ? new ImplicitUseFlags(ImplicitUseKindFlags.Default) : ImplicitUseFlags.Empty;
+
+        internal static bool IsPublicLibraryDeclaration(IDeclaredElement Element)
         {
-            if (!(Element is ITypeMember Member) || Member.GetAccessRights() != AccessRights.PUBLIC || !(Member.Module is IProjectPsiModule ProjectModule)) return ImplicitUseFlags.Empty;
+            if (!(Element is ITypeMember Member) || Member.GetAccessRights() != AccessRights.PUBLIC || !(Member.Module is IProjectPsiModule ProjectModule)) return false;
 
             for (var ContainingType = Member.GetContainingType(); ContainingType != null; ContainingType = ContainingType.GetContainingType())
             {
-                if (!(ContainingType is IAccessRightsOwner AccessRightsOwner) || AccessRightsOwner.GetAccessRights() != AccessRights.PUBLIC) return ImplicitUseFlags.Empty;
+                if (!(ContainingType is IAccessRightsOwner AccessRightsOwner) || AccessRightsOwner.GetAccessRights() != AccessRights.PUBLIC) return false;
             }
 
             var Project = ProjectModule.Project;
-            if (!(Project.ProjectProperties.ActiveConfigurations.TryGetConfiguration(ProjectModule.TargetFrameworkId) is IManagedProjectConfiguration Configuration) || Configuration.OutputType != ProjectOutputType.LIBRARY) return ImplicitUseFlags.Empty;
+            if (!(Project.ProjectProperties.ActiveConfigurations.TryGetConfiguration(ProjectModule.TargetFrameworkId) is IManagedProjectConfiguration Configuration) || Configuration.OutputType != ProjectOutputType.LIBRARY) return false;
 
-            // Mark the declaration itself as implicitly used, not all members of a public type.
-            return new ImplicitUseFlags(ImplicitUseKindFlags.Default);
+            return true;
         }
     }
 }

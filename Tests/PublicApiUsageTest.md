@@ -6,6 +6,8 @@ The proof of concept uses ReSharper's `IUsageInspectionsSuppressor`, the same SD
 
 It does not change the existing member-order inspection, inspection severities, source attributes, or project dependencies.
 
+`MemberCanBeInternal` is additionally suppressed via a file structure explorer for the exact lower-access highlighting range of each qualifying declaration. It uses the same eligibility check as the implicit-use suppressor.
+
 All managed library projects are treated alike, including Unity-generated library projects. An explicit per-project setting is not implemented in this proof of concept.
 
 ## Manual verification
@@ -74,6 +76,8 @@ namespace PublicApiTest
 ```
 
 ## Acceptance checks
+
+Enable `MemberCanBeInternal` explicitly. In a library, use a public class and a public method from a second class in the same assembly, with no external usage, so the inspection can suggest lowering accessibility rather than reporting only unused declarations. Verify that the warnings disappear only for public API declarations, not for public declarations inside internal types or for declarations in executable projects. Verify in both editor and solution-wide analysis.
 
 Compare the complete set of enabled non-private Warning inspections before and after installing the plugin, including unused types and members, unused parameters/return values, unassigned or non-accessed fields, events never subscribed to, reduced accessibility, static/virtual/sealed suggestions, and Type can be made file-local (`MemberCanBeFileLocal`). Some inspections may require additional examples or actual in-solution usages to trigger.
 
