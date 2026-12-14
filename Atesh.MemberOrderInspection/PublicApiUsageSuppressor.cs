@@ -2,10 +2,12 @@ using System;
 using JetBrains.Annotations;
 using JetBrains.Application;
 using JetBrains.Application.Parts;
+using JetBrains.Application.BuildScript.Application.Zones;
 using JetBrains.ProjectModel;
 using JetBrains.ProjectModel.Properties;
 using JetBrains.ProjectModel.Properties.Managed;
 using JetBrains.ReSharper.Daemon.UsageChecking;
+using JetBrains.ReSharper.Feature.Services.Daemon;
 using JetBrains.ReSharper.Psi;
 using JetBrains.ReSharper.Psi.CodeAnnotations;
 using JetBrains.ReSharper.Psi.Modules;
@@ -13,6 +15,7 @@ using JetBrains.ReSharper.Psi.Util;
 
 namespace Atesh.MemberOrderInspection
 {
+    [ZoneMarker(typeof(DaemonZone))]
     [ShellComponent(Instantiation.DemandAnyThreadSafe)]
     public class PublicApiUsageSuppressor : IUsageInspectionsSuppressor
     {
