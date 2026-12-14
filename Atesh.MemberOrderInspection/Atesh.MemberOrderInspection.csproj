@@ -18,11 +18,11 @@
     <Product>MemberOrderInspection</Product>
     <Description>MemberOrderInspection is a Resharper extension which inspects C# files against incorrect ordering of member declarations.</Description>
     <Copyright />
-    <RepositoryUrl>git@bitbucket.org:XtroTheArctic/memberorderinspection.git</RepositoryUrl>
+    <RepositoryUrl>git@github.com:XtroTheArctic/MemberOrderInspection.git</RepositoryUrl>
     <RepositoryType>Git</RepositoryType>
     <PackageTags>Resharper, Plugin, Code, Inspection, Member, Order</PackageTags>
     <AssemblyVersion>0.0.0.0</AssemblyVersion>
-    <PackageProjectUrl>https://bitbucket.org/XtroTheArctic/memberorderinspection</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/XtroTheArctic/MemberOrderInspection</PackageProjectUrl>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
   </PropertyGroup>
 
