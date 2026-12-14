@@ -18,11 +18,11 @@ namespace Atesh.MemberOrderInspection
     {
         public ImplicitUseFlags SuppressUsageInspectionsOnElement(IDeclaredElement Element)
         {
-            if (!(Element is ITypeMember Member) || Member.GetAccessRights() != AccessRights.PUBLIC || !(Element.Module is IProjectPsiModule ProjectModule)) return ImplicitUseFlags.Empty;
+            if (!(Element is ITypeMember Member) || Member.GetAccessRights() != AccessRights.PUBLIC || !(Member.Module is IProjectPsiModule ProjectModule)) return ImplicitUseFlags.Empty;
 
             for (var ContainingType = Member.GetContainingType(); ContainingType != null; ContainingType = ContainingType.GetContainingType())
             {
-                if (ContainingType.GetAccessRights() != AccessRights.PUBLIC) return ImplicitUseFlags.Empty;
+                if (!(ContainingType is IAccessRightsOwner AccessRightsOwner) || AccessRightsOwner.GetAccessRights() != AccessRights.PUBLIC) return ImplicitUseFlags.Empty;
             }
 
             var Project = ProjectModule.Project;
