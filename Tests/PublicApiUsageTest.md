@@ -78,3 +78,16 @@ namespace PublicApiTest
 Compare the complete set of enabled non-private Warning inspections before and after installing the plugin, including unused types and members, unused parameters/return values, unassigned or non-accessed fields, events never subscribed to, reduced accessibility, static/virtual/sealed suggestions, and Type can be made file-local (`MemberCanBeFileLocal`). Some inspections may require additional examples or actual in-solution usages to trigger.
 
 If an inspection still reports a public declaration, record its inspection ID and compare the behavior with a real `[PublicAPI]` annotation in a temporary copy of the test project. The implicit-use extension point may not be consulted by every inspection. The proof of concept is not considered verified until tested in ReSharper.
+
+## Temporary diagnostics
+
+In a class library with unused public warnings enabled, add a new file containing:
+
+```csharp
+public class PublicApiUsageProbe
+{
+    public void PublicApiUsageProbeMember() { }
+}
+```
+
+Rebuild, repack and reinstall the plugin, then restart Visual Studio with ReSharper logging enabled (e.g. `devenv.exe /ReSharper.LogFile /ReSharper.LogLevel INFO`). Open the probe file and wait for its inspections to complete. Search the current logs under `%TEMP%\\JetLogs` for `BOOK-357:`. The messages distinguish component construction, first invocation, the probe reaching the filter, rejected filters, and returning flags. Also check the same declarations with actual PublicAPI attributes separately, if the returned flags do not suppress the warnings. Remove the temporary diagnostics once the failing stage is identified.
