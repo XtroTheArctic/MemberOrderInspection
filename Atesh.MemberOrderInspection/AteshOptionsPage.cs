@@ -13,9 +13,6 @@ namespace Atesh.MemberOrderInspection
     [OptionsPage("Atesh", "Atesh", typeof(SolutionAnalysisThemedIcons.FindSimilarIssues), ParentId = CodeInspectionPage.PID)]
     public class AteshOptionsPage : BeSimpleOptionsPage
     {
-        public AteshOptionsPage(Lifetime Lifetime, OptionsPageContext PageContext, OptionsSettingsSmartContext SettingsContext) : base(Lifetime, PageContext, SettingsContext)
-        {
-            AddBoolOption((AteshSettings Settings) => Settings.TreatPublicLibraryDeclarationsAsImplicitlyUsed, "Treat public declarations in library projects as implicitly used");
-        }
+        public AteshOptionsPage(Lifetime Lifetime, OptionsPageContext PageContext, OptionsSettingsSmartContext SettingsContext) : base(Lifetime, PageContext, SettingsContext) => AddBoolOption((AteshSettings Settings) => Settings.TreatPublicLibraryDeclarationsAsImplicitlyUsed, "Treat public declarations in library projects as implicitly used");
     }
 }
