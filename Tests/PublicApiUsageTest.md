@@ -2,7 +2,7 @@
 
 ## Scope
 
-The active implementation uses ReSharper's `ICustomCodeAnnotationProvider` to supply synthetic `JetBrains.Annotations.PublicAPIAttribute` instances for externally accessible public declarations in managed library projects. The attribute is resolved through ReSharper's external annotations PSI module, so the analyzed project does not need to reference JetBrains.Annotations.
+The active implementation uses ReSharper's `ICustomCodeAnnotationProvider` to supply synthetic `JetBrains.Annotations.PublicAPIAttribute` instances for externally accessible public declarations in managed library projects. The attribute is resolved through ReSharper's external annotations PSI module for the declaration's target framework, using an explicit resolve context and a custom attribute instance that retains the resolved type and constructor. This addresses the project-context resolution limitation of `SpecialAttributeInstance` documented in JetBrains' own 2025.3 Unity annotation provider. The analyzed project does not need to reference JetBrains.Annotations. Verify this specifically in a project without the annotations reference.
 
 The previous implicit-use suppressor and file structure explorer remain in the repository but are excluded from compilation. No inspection-specific suppression, source edits, inspection severity changes, or Unity-specific exclusions are active.
 
