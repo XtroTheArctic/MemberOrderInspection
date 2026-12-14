@@ -22,7 +22,7 @@ namespace Atesh.MemberOrderInspection
     [PsiComponent(Instantiation.DemandAnyThreadSafe)]
     public class PublicApiAnnotationProvider : ISyntheticElementCodeAnnotationProvider
     {
-        static readonly IClrTypeName PublicApiAttributeName = new ClrTypeName(typeof(PublicAPIAttribute).FullName);
+        static readonly IClrTypeName UsedImplicitlyAttributeName = new ClrTypeName(typeof(UsedImplicitlyAttribute).FullName);
 
         readonly ExternalAnnotationsModuleFactory AnnotationsModuleFactory;
 
@@ -34,9 +34,9 @@ namespace Atesh.MemberOrderInspection
         public IList<IAttributeInstance> GetAttributeInstances(IClrDeclaredElement Element)
         {
             if (!IsPublicLibraryDeclaration(Element)) return Array.Empty<IAttributeInstance>();
-            if (Element is IAttributesOwner AttributesOwner && AttributesOwner.HasAttributeInstance(PublicApiAttributeName, AttributesSource.Self)) return Array.Empty<IAttributeInstance>();
+            if (Element is IAttributesOwner AttributesOwner && AttributesOwner.HasAttributeInstance(UsedImplicitlyAttributeName, AttributesSource.Self)) return Array.Empty<IAttributeInstance>();
 
-            return new IAttributeInstance[] { new SpecialAttributeInstance(PublicApiAttributeName, AnnotationsModuleFactory.GetPsiModule(Element.Module.TargetFrameworkId) ?? Element.Module) };
+            return new IAttributeInstance[] { new SpecialAttributeInstance(UsedImplicitlyAttributeName, AnnotationsModuleFactory.GetPsiModule(Element.Module.TargetFrameworkId) ?? Element.Module) };
         }
 
         static bool IsPublicLibraryDeclaration(IDeclaredElement Element)
