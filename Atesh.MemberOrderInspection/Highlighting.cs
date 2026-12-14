@@ -7,7 +7,7 @@ namespace Atesh.MemberOrderInspection
 {
     [RegisterConfigurableSeverity(SeverityId, null, HighlightingGroupIds.CodeStyleIssues, Description, Description, Severity.ERROR)]
     [ConfigurableSeverityHighlighting(SeverityId, CSharpLanguage.Name, OverlapResolve = OverlapResolveKind.ERROR, OverloadResolvePriority = 0, ToolTipFormatString = Message)]
-    public class Highlighting : IHighlighting
+    public partial class Highlighting : IHighlighting
     {
         public string ToolTip => string.Format(Message, Declaration.DeclaredName);
         public string ErrorStripeToolTip => ToolTip;
@@ -30,9 +30,5 @@ namespace Atesh.MemberOrderInspection
             default: return DocumentRange.InvalidRange;
             }
         }
-
-        const string SeverityId = nameof(Highlighting);
-        const string Description = "Declaration order is incorrect.";
-        const string Message = "Declaration order of '{0}' is incorrect.";
     }
 }

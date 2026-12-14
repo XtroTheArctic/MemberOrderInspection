@@ -18,10 +18,8 @@
 
 using System;
 
-class Sample
+partial class Sample
 {
-    //static int Bbbbb;
-
     public bool PB => true;
     internal bool IB => true;
     protected internal bool PiB => true;
@@ -58,18 +56,10 @@ class Sample
 
     class Class { }
 
-    public const int Const2 = 0;
-    const int Const = 0;
-
     delegate void Delegate();
 
     enum Enum
     {
         None
     }
-
-    public static bool SPB => true;
-    static bool Aaaa => true;
-
-    static bool Bbbb;
 }
