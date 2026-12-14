@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Threading;
 using JetBrains.Annotations;
 using JetBrains.Application.BuildScript.Application.Zones;
 using JetBrains.Application.Parts;
@@ -26,9 +28,12 @@ namespace Atesh.MemberOrderInspection
 
         readonly ExternalAnnotationsModuleFactory AnnotationsModuleFactory;
 
+        int FirstInvocationLogged;
+
         public PublicApiAnnotationProvider(ExternalAnnotationsModuleFactory AnnotationsModuleFactory)
         {
             this.AnnotationsModuleFactory = AnnotationsModuleFactory;
+            WriteDiagnostic("Provider constructed.");
         }
 
         public CodeAnnotationNullableValue? GetNullableAttribute(IDeclaredElement Element) => null;
@@ -36,6 +41,13 @@ namespace Atesh.MemberOrderInspection
         public CodeAnnotationNullableValue? GetContainerElementNullableAttribute(IDeclaredElement Element) => null;
 
         public ICollection<IAttributeInstance> GetSpecialAttributeInstances(IClrDeclaredElement Element, AttributeInstanceCollection AttributeInstances)
+        {
+            // Diagnostic only: isolate component registration and invocation from synthetic attribute processing.
+            if (Interlocked.Exchange(ref FirstInvocationLogged, 1) == 0) WriteDiagnostic("GetSpecialAttributeInstances invoked.");
+            return Array.Empty<IAttributeInstance>();
+        }
+
+        ICollection<IAttributeInstance> CreatePublicApiAttributeInstances(IClrDeclaredElement Element, AttributeInstanceCollection AttributeInstances)
         {
             if (!IsPublicLibraryDeclaration(Element)) return Array.Empty<IAttributeInstance>();
 
@@ -61,6 +73,16 @@ namespace Atesh.MemberOrderInspection
             }
 
             return Array.Empty<IAttributeInstance>();
+        }
+
+        static void WriteDiagnostic(string Message)
+        {
+            try
+            {
+                File.AppendAllText(Path.Combine(Path.GetTempPath(), "BOOK-357-PublicApiAnnotationProvider.log"), $"{DateTime.UtcNow:O} {Message}{Environment.NewLine}");
+            }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
         }
 
         static bool IsPublicLibraryDeclaration(IDeclaredElement Element)
