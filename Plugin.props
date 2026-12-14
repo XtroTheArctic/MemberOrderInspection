@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <SdkVersion>2025.3.1</SdkVersion>
+    <SdkVersion>2026.3.0.2</SdkVersion>
 
     <Title>MemberOrderInspection</Title>
     <Description>MemberOrderInspection is a Resharper extension which inspects C# files against incorrect ordering of member declarations.</Description>
